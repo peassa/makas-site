@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LTVXLzVPVCGns7R9BSSpj59KfxwfvrvWSzwSsVYt0xc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://makas-lisans.thepeassa.workers.dev; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Create your account — Makas AI</title>
+<meta name="description" content="Makas AI is the editing assistant that lives inside Premiere Pro and DaVinci Resolve: silence cuts, filler-word removal and animated captions in a few clicks. Runs on your computer.">
+<meta property="og:title" content="Makas AI — Cut the boring part.">
+<meta property="og:description" content="The AI editing assistant for Premiere Pro and DaVinci Resolve.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://makasai.net/">
+<meta property="og:image" content="https://makasai.net/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://makasai.net/assets/og.jpg">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<meta name="theme-color" content="#060509">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.makasReady)document.documentElement.classList.remove('js')},3500)</script>
+</head>
+<body>
+<div class="curtain t"></div><div class="curtain b"></div>
+<div class="progress" id="progress"></div>
+<div class="grain" aria-hidden="true"></div>
+<header class="nav" id="nav"><div class="wrap">
+<a class="brand" href="/"><img src="assets/logo.png" alt="Makas AI" width="36" height="36"><span>Makas</span><em>AI</em><em class="beta">Beta</em></a>
+<nav>
+<a href="/#play" data-i18n="nav.play">Playground</a>
+<a href="/#more" data-i18n="nav.features">Features</a>
+<a href="/#pricing" data-i18n="nav.pricing">Pricing</a>
+<a href="/#faq" data-i18n="nav.faq">FAQ</a>
+</nav>
+<span class="sp"></span>
+<div class="lang" id="lang"><button data-lang="en">EN</button><button data-lang="tr">TR</button></div>
+<a class="login" href="login.html" data-auth="out" data-i18n="nav.login">Log in</a>
+<a class="btn primary sm" href="signup.html"><span data-i18n="nav.cta">Start free</span></a>
+<button class="burger" id="burger" aria-label="Menu"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg></button>
+</div></header>
+<main class="auth"><form class="panel fade-up" id="signupForm" novalidate>
+<h1 data-i18n="au.signup.h">Start your free week.</h1><p class="lead" data-i18n="au.signup.p">7 days, every feature, no card.</p>
+<div id="signupStep1">
+<label class="field"><span data-i18n="au.email">Email</span><input type="email" name="email" autocomplete="email" required placeholder="you@studio.com"></label>
+<label class="field"><span data-i18n="au.pass">Password</span><input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters" data-i18n-ph="au.pass.ph"></label>
+<label class="field"><span data-i18n="au.pass2">Repeat password</span><input type="password" name="password2" autocomplete="new-password" required minlength="8" placeholder="••••••••"></label>
+<label class="field" id="inviteRow" hidden><span data-i18n="au.invite">Invite code</span><input type="text" name="invite" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MAKAS-XXXXXX"></label>
+<p class="gate" id="gateNote" hidden></p>
+<label class="hp" aria-hidden="true">Bu alanı boş bırakın<input type="text" name="makas_hp" tabindex="-1" autocomplete="off"></label>
+<label class="consent"><input type="checkbox" name="marketing"><span><span data-i18n="au.mkt">I would like to receive news, offers and discounts by email under the</span> <a href="acik-riza.html" target="_blank" data-i18n="au.mkt.link">Consent Text</a><span data-i18n="au.mkt.end">. (Optional)</span></span></label>
+</div>
+<div id="verifyStep" hidden>
+<p class="gate" id="verifyText"></p>
+<label class="field"><span data-i18n="au.code">Code from the email</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"></label>
+<p class="alt"><a href="#" id="verifyResend" data-i18n="au.vresend">Send the code again</a> · <a href="#" id="verifyBack" data-i18n="au.vback">Use a different email</a></p>
+</div>
+<div class="msg" id="msg"></div>
+<button class="btn primary block" type="submit"><span id="signupBtn" data-i18n="au.signup.btn">Create account</span><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button>
+<p class="legal-note" id="termsNote"><span data-i18n="au.terms1">By pressing “Create account” you confirm that you have read and accept the</span> <a href="terms.html" target="_blank" data-i18n="ft.terms">Terms</a><span data-i18n="au.terms2"> and the</span> <a href="privacy.html" target="_blank" data-i18n="au.privacy">Privacy Policy</a><span data-i18n="au.terms3">. Your personal data is processed as described in the</span> <a href="kvkk.html" target="_blank" data-i18n="au.kvkk">Personal Data Notice</a><span data-i18n="au.terms4">.</span></p>
+<p class="alt"><span data-i18n="au.hasacc">Already have an account?</span> <a href="login.html" data-i18n="nav.login">Log in</a></p>
+</form></main><footer><div class="wrap">
+<div class="ft-top">
+<div class="ft-brand"><a class="brand" href="/"><img src="assets/logo.png" alt="" width="36" height="36"><span>Makas</span><em>AI</em><em class="beta">Beta</em></a><p><span data-i18n="ft.tag">The editing assistant for Premiere Pro and DaVinci Resolve.</span></p></div>
+<nav><b><span data-i18n="ft.product">Product</span></b><a href="/#play" data-i18n="nav.play">Playground</a><a href="/#more" data-i18n="nav.features">Features</a><a href="/#pricing" data-i18n="nav.pricing">Pricing</a><a href="/#faq" data-i18n="nav.faq">FAQ</a></nav>
+<nav><b><span data-i18n="ft.account">Account</span></b><a href="login.html" data-i18n="nav.login">Log in</a><a href="signup.html" data-i18n="ft.signup">Create account</a><a href="https://instagram.com/makasai.co" rel="noopener">Instagram</a></nav>
+<nav><b><span data-i18n="ft.legal">Legal</span></b><a href="terms.html" data-i18n="ft.terms">Terms</a><a href="privacy.html" data-i18n="ft.privacy">Privacy</a><a href="kvkk.html" data-i18n="ft.kvkk">Personal Data Notice (KVKK)</a><a href="cerez.html" data-i18n="ft.cookie">Cookies</a><a href="on-bilgilendirme.html" data-i18n="ft.onbilgi">Pre-Contract Information</a><a href="mesafeli-satis.html" data-i18n="ft.mss">Distance Sales Agreement</a><a href="refund.html" data-i18n="ft.refund">Refunds</a></nav>
+</div>
+<div class="ft-bot"><span>© <span id="year"></span> Makas AI</span><span><span data-i18n="ft.note">Premiere Pro and DaVinci Resolve are trademarks of their owners.</span></span></div>
+</div></footer>
+<script src="config.js"></script><script src="i18n.js"></script><script src="app.js"></script>
+<script src="auth.js"></script></body></html>
