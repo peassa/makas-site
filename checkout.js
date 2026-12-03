@@ -77,8 +77,12 @@
     }
     return `${currency ? `${currency} ` : P.currency}${Number.isInteger(n) ? n : n.toFixed(2)}`;
   }
-  /** Bir dönemin vergisiz tutarı: Paddle'ın bildirdiği, yoksa config.js'teki. */
-  const listPrice = (p) => preview?.[p]?.sub ?? (p === 'monthly' ? P.monthly : P.yearly);
+  /**
+   * Bir dönemde müşterinin ödediği tutar (vergi dahil): Paddle'ın bildirdiği, yoksa config.js'teki.
+   * Vergisiz tutar değil: fiyat vergi dahil tanımlıyken (ör. Türkiye) vergisiz tutar sitedeki fiyattan
+   * düşük görünür ($48 yerine $40) ve "aylık $4" yazan plan burada "$3,33" diye çıkar.
+   */
+  const listPrice = (p) => preview?.[p]?.total ?? (p === 'monthly' ? P.monthly : P.yearly);
 
   function paint() {
     const cur = preview?.currency;
@@ -197,7 +201,9 @@
           checkout: {
             settings: {
               displayMode: 'inline',
-              frameTarget: 'paddle-frame',
+              // Kabın sınıfı "paddle-frame" OLMAMALI: Paddle.js form açarken o sınıftaki her öğeyi
+              // (kendi eski çerçevesi sanarak) siler; kap da silinir ve form yerleşecek yer bulamaz.
+              frameTarget: 'pay-frame',
               frameInitialHeight: 450,
               frameStyle: 'width: 100%; min-width: 312px; background-color: transparent; border: none;',
               variant: 'one-page',
