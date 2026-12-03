@@ -117,6 +117,8 @@
         `<b>Lisans imza anahtarı ${sg.length ? 'hatalı' : 'tanımlı değil'}: eklentiden kimse giriş yapamaz.</b> Cloudflare > makas-lisans > Settings > Variables and Secrets > SIGNING_KEY değerini yeniden girin (SIGNING_KEY.txt dosyasındaki 64 karakterlik tek satır). Şu anki değer ${sg.length} karakter${sg.reason ? ', hata: ' + esc(sg.reason) : ''}.`,
       );
     if (s.setup && !s.setup.payments) todo.push('<b>Ödeme kurulu değil.</b> Kullanıcılar satın alamaz; satın alma ve iptal kayıtları boş kalır. (docs/LISANS.md > Paddle)');
+    if (s.setup?.paymentsTest)
+      todo.push('<b>Ödeme test modunda.</b> Ödeme sayfası yalnızca yönetici hesabına açık ve sahte kartla çalışır; kullanıcılar satın alamaz. Deneme bitince Cloudflare’de <code>PADDLE_ENV</code> değişkenini silin.');
     if (s.setup && !s.setup.email) todo.push('<b>E-posta kurulu değil.</b> Kayıtta e-posta onayı istenemiyor (uydurma adreslerle hesap açılabilir) ve “Şifremi unuttum” çalışmıyor. (docs/LISANS.md > E-posta)');
     const me = s.setup?.mailError;
     if (me) todo.push(`<b>E-posta gönderilemiyor</b> (son deneme ${ago(me.at)}): kayıt onayı ve “Şifremi unuttum” kodları ulaşmıyor.<br>Servisin yanıtı: <code>${esc(me.detail)}</code><br><b>Yapılacak:</b> ${esc(me.hint)}`);
