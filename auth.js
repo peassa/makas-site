@@ -332,8 +332,12 @@
             : tr() ? 'Deneme süreniz bitti' : 'Your trial has ended';
       // Elle tanımlanan sürede "yenilenme" yoktur: bitiş günü yazılır
       const manual = pro && a.hasSubscription === false;
+      // Abonelik iptal edildiyse dönem sonuna kadar Pro sürer ama yenilenmez: "Yenilenme" yazmak yanıltır
+      const ending = pro && !manual && a.cancelAt;
       $('#accUntil').textContent = pro
-        ? `${manual ? (tr() ? 'Bitiş:' : 'Ends on') : tr() ? 'Yenilenme:' : 'Renews on'} ${fmtDate(a.renewsAt ?? a.until)}`
+        ? ending
+          ? tr() ? `Abonelik iptal edildi. ${fmtDate(a.cancelAt)} tarihine kadar Pro kalır, yenilenmez.` : `Subscription cancelled. Pro stays until ${fmtDate(a.cancelAt)} and will not renew.`
+          : `${manual ? (tr() ? 'Bitiş:' : 'Ends on') : tr() ? 'Yenilenme:' : 'Renews on'} ${fmtDate(a.renewsAt ?? a.until)}`
         : trial
           ? `${tr() ? 'Bitiş:' : 'Ends on'} ${fmtDate(a.until)}`
           : tr() ? 'Devam etmek için Makas Pro’ya geçin.' : 'Get Makas Pro to keep editing.';

@@ -26,7 +26,7 @@
     return d > 0 ? `${d} gün kaldı` : `${-d} gün önce bitti`;
   };
   const PLAN = { pro: 'Pro', trial: 'Deneme', expired: 'Süresi bitti' };
-  const EVENT = { kayit: 'Kayıt', 'satin-alma': 'Satın alma', yenileme: 'Yenileme', iptal: 'İptal', 'odeme-gecikti': 'Ödeme gecikti', 'admin-sure': 'Elle Pro süresi', 'admin-deneme': 'Deneme ayarlandı', 'admin-bitir': 'Erişim bitirildi', 'admin-cihaz': 'Cihaz çıkarıldı', 'admin-sil': 'Hesap silindi', 'deneme-tekrar': 'Deneme reddedildi (aynı bilgisayar)', 'deneme-yok': 'Deneme verilmedi (aynı ağ)', 'admin-kayit': 'Kayıt kipi değişti', 'admin-kurucu': 'İlk kullanıcı rozeti', 'izin-ileti': 'Ticari ileti izni verildi', 'izin-geri': 'Ticari ileti izni geri alındı', 'sozlesme-onay': 'Ödeme öncesi sözleşme onayı', 'hata-raporu': 'Hata raporu gönderdi', 'admin-yonetici': 'Eklenti yöneticiliği' };
+  const EVENT = { kayit: 'Kayıt', 'satin-alma': 'Satın alma', yenileme: 'Yenileme', iptal: 'İptal', 'iptal-planlandi': 'İptal planlandı (dönem sonunda biter)', 'iptal-vazgecti': 'İptalden vazgeçildi', 'odeme-gecikti': 'Ödeme gecikti', 'admin-sure': 'Elle Pro süresi', 'admin-deneme': 'Deneme ayarlandı', 'admin-bitir': 'Erişim bitirildi', 'admin-cihaz': 'Cihaz çıkarıldı', 'admin-sil': 'Hesap silindi', 'deneme-tekrar': 'Deneme reddedildi (aynı bilgisayar)', 'deneme-yok': 'Deneme verilmedi (aynı ağ)', 'admin-kayit': 'Kayıt kipi değişti', 'admin-kurucu': 'İlk kullanıcı rozeti', 'izin-ileti': 'Ticari ileti izni verildi', 'izin-geri': 'Ticari ileti izni geri alındı', 'sozlesme-onay': 'Ödeme öncesi sözleşme onayı', 'hata-raporu': 'Hata raporu gönderdi', 'admin-yonetici': 'Eklenti yöneticiliği' };
   const PERIOD = { aylik: 'Aylık', yillik: 'Yıllık' };
 
   const show = (el, text, kind = 'err') => {
