@@ -355,7 +355,11 @@
       timers = [];
       clearInterval(capT);
     };
-    if (reduce) set(5);
+    if (root.classList.contains('kurgu')) {
+      // Oda sahnesi (yeni.html): pencereyi kurgu.js yönetir; seçeneklere ziyaretçi tıklar
+      set(-1);
+      window.makasEd = { str, timecode };
+    } else if (reduce) set(5);
     else {
       set(-1);
       whenVisible(
@@ -499,9 +503,11 @@
 
       // Dalga çubukları
       const grad = ctx.createLinearGradient(0, top, 0, top + ih);
-      grad.addColorStop(0, '#f472b6');
-      grad.addColorStop(0.5, '#c084fc');
-      grad.addColorStop(1, '#818cf8');
+      // Renkler stilden gelir (kurgu.css kendi renklerini verir); tanımlı değilse eski geçiş
+      const wc = getComputedStyle(root);
+      grad.addColorStop(0, wc.getPropertyValue('--wave-a').trim() || '#f472b6');
+      grad.addColorStop(0.5, wc.getPropertyValue('--wave-b').trim() || '#c084fc');
+      grad.addColorStop(1, wc.getPropertyValue('--wave-c').trim() || '#818cf8');
       const bw = Math.max(1, (iw / samples.length) * 0.62);
       samples.forEach((s, i) => {
         const t = i * STEP;
@@ -579,7 +585,7 @@
         const x1 = X(total);
         if (x1 - x0 > 8) {
           ctx.globalAlpha = c;
-          ctx.strokeStyle = 'rgba(196,181,253,0.55)';
+          ctx.strokeStyle = wc.getPropertyValue('--wave-box').trim() || 'rgba(196,181,253,0.55)';
           ctx.setLineDash([5, 5]);
           ctx.strokeRect(x0 + 0.5, top + 0.5, x1 - x0 - 1, ih - 1);
           ctx.setLineDash([]);
@@ -587,7 +593,7 @@
           ctx.textBaseline = 'middle';
           const big = `−${removed.toFixed(1)}s`;
           ctx.font = `800 ${Math.min(26, (x1 - x0) / 3.4)}px Poppins, sans-serif`;
-          ctx.fillStyle = '#e9d5ff';
+          ctx.fillStyle = wc.getPropertyValue('--wave-ink').trim() || '#e9d5ff';
           if (x1 - x0 > 54) ctx.fillText(big, (x0 + x1) / 2, mid);
           ctx.globalAlpha = 1;
           ctx.textBaseline = 'alphabetic';
