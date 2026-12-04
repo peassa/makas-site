@@ -241,6 +241,7 @@ window.MAKAS_TR = {
  "oda.reset": "Sıfırla",
  "oda.say": "Paneldeki bir seçeneğe tıklayın",
  "oda.spot": "Tıklayın, masaya oturun",
+ "oda.spot2": "Tıklayın, masaya dönün",
  "oda.v1": "Panel",
  "oda.v2": "Ekran",
  "pay.agree.btn": "Ödemeye geç",

@@ -268,6 +268,7 @@
     let openT = 0;
     let restT = 0;
     let loop = 0;
+    let seen = false; // ziyaretçi masaya en az bir kez oturdu
     const draw = () => {
       // Hareket sürerken ayrı katman (akıcı), durunca kaldır (net)
       cam.classList.add('mv');
@@ -279,6 +280,8 @@
       const vis = clamp(1 - ps / 0.14, 0, 1);
       pin.style.setProperty('--copy', vis.toFixed(3));
       pin.style.setProperty('--vig', (e * 0.9).toFixed(3)); // yaklaştıkça oda kararır, göz ekranda kalır
+      // Masadan kalkınca ekran uykuya geçer; yeniden yaklaşınca uyanır (ilk gelişte ekran zaten açıktır)
+      pin.style.setProperty('--sleep', (seen ? clamp(1 - e / 0.62, 0, 1) : 0).toFixed(3));
       copy.classList.toggle('off', vis < 0.5);
     };
     const glide = (ms = 700) => {
@@ -320,6 +323,10 @@
       if (now === atDesk) return;
       atDesk = now;
       oda.classList.toggle('at-desk', now);
+      if (now && !seen) {
+        seen = true;
+        oda.classList.add('seen');
+      }
       clearTimeout(openT);
       // Ziyaretçi tıklamazsa program kendiliğinden açılır
       if (now && !isOpen()) openT = setTimeout(openApp, 2600);

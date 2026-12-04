@@ -157,19 +157,39 @@
 .oda.lamp-on .oda-pin { animation: lampOn 1.8s linear forwards; }
 @keyframes lampOn { 0% { --lamp: 0; } 5% { --lamp: 0.8; } 8% { --lamp: 0.06; } 13% { --lamp: 0.9; } 17% { --lamp: 0.18; } 23% { --lamp: 0; } 36% { --lamp: 1; } 42% { --lamp: 0.7; } 48%, 100% { --lamp: 1; } }
 /* Masa lambası arada bir kırpışır: lambanın çevresi kısa süre kararır */
-.oda-flick { position: absolute; left: 1150px; top: 120px; width: 900px; height: 860px; background: radial-gradient(closest-side at 58% 42%, rgba(6, 5, 8, 0.66), transparent); opacity: 0; pointer-events: none; }
-.oda.lamp-on .oda-flick { animation: oFlick 13s linear 5s infinite; }
-@keyframes oFlick { 0%, 60.9% { opacity: 0; } 61.3% { opacity: 0.95; } 61.8% { opacity: 0; } 62.5% { opacity: 1; } 63.4%, 100% { opacity: 0; } }
+/* Masa lambası çok seyrek söner ve titreyerek geri yanar: lambanın aydınlattığı sağ taraf kararır */
+.oda-flick { position: absolute; left: 1000px; top: 0; width: 1048px; height: 1152px; background: radial-gradient(640px 580px at 64.1% 41.7%, rgba(5, 4, 8, 0.93), rgba(5, 4, 8, 0.74) 46%, transparent); opacity: 0; pointer-events: none; }
+.oda.lamp-on .oda-flick { animation: oOutDark 50s linear -32s infinite; }
+.oda.lamp-on .oda-bloom i { animation: oOutGlow 50s linear -32s infinite; }
+@keyframes oOutDark { 0%, 91% { opacity: 0; } 91.2% { opacity: 0.9; } 91.5% { opacity: 0.35; } 91.8%, 94.4% { opacity: 1; } 94.6% { opacity: 0.2; } 94.9% { opacity: 0.85; } 95.3%, 100% { opacity: 0; } }
+@keyframes oOutGlow { 0%, 91% { opacity: 1; } 91.2% { opacity: 0.1; } 91.5% { opacity: 0.65; } 91.8%, 94.4% { opacity: 0; } 94.6% { opacity: 0.8; } 94.9% { opacity: 0.15; } 95.3%, 100% { opacity: 1; } }
+/* Lambanın halesi (glow): ampulün çevresinde sıcak, hafifçe nefes alan bir parlama */
+.oda-bloom { position: absolute; left: 1312px; top: 120px; width: 720px; height: 720px; mix-blend-mode: screen; opacity: var(--lamp); pointer-events: none; }
+.oda-bloom i, .oda-bloom b { position: absolute; inset: 0; }
+.oda-bloom b { background: radial-gradient(closest-side, rgba(255, 226, 180, 0.78), rgba(255, 190, 112, 0.42) 16%, rgba(255, 160, 84, 0.16) 44%, transparent 74%); animation: oGlow 5.5s ease-in-out infinite; }
+@keyframes oGlow { 0%, 100% { opacity: 0.78; } 50% { opacity: 1; } }
+/* Kupadan tüten buhar */
+.oda-steam { position: absolute; left: 1486px; top: 682px; width: 60px; height: 110px; mix-blend-mode: screen; opacity: var(--lamp); pointer-events: none; }
+/* Dört ince tutam art arda yükselir: kupanın ağzında belirir, sağa sola salınarak genişler ve dağılır */
+.oda-steam i { position: absolute; left: 50%; bottom: 0; width: 11px; height: 42px; margin-left: -12px; border-radius: 50%; background: linear-gradient(to top, rgba(255, 244, 232, 0.95), rgba(255, 244, 232, 0.55) 60%, transparent); filter: blur(2.6px); opacity: 0; transform-origin: 50% 100%; animation: oSteam 5.2s linear infinite; }
+.oda-steam i:nth-child(2) { margin-left: 1px; animation-delay: -1.3s; }
+.oda-steam i:nth-child(3) { margin-left: -6px; animation-delay: -2.6s; }
+.oda-steam i:nth-child(4) { margin-left: 5px; animation-delay: -3.9s; }
+@keyframes oSteam { 0% { opacity: 0; transform: translate(0, 5px) scale(0.6, 0.45); } 9% { opacity: 0.85; } 38% { opacity: 0.62; transform: translate(5px, -28px) scale(0.95, 1) skewX(-11deg); } 70% { opacity: 0.3; transform: translate(-4px, -56px) scale(1.4, 1.2) skewX(9deg); } 100% { opacity: 0; transform: translate(4px, -84px) scale(1.9, 1.3) skewX(-4deg); } }
 /* Masanın arkasındaki LED şerit nefes alır (logonun pembesi ve moru) */
 .oda-led { position: absolute; left: 420px; top: 560px; width: 1320px; height: 300px; mix-blend-mode: screen; opacity: var(--lamp); pointer-events: none; }
-.oda-led i { position: absolute; inset: 0; background: radial-gradient(38% 60% at 24% 58%, rgba(236, 72, 153, 0.6), transparent 70%), radial-gradient(38% 60% at 76% 58%, rgba(124, 58, 237, 0.65), transparent 70%); animation: oLed 6.5s ease-in-out infinite; }
-@keyframes oLed { 0%, 100% { opacity: 0.1; } 50% { opacity: 0.62; } }
+.oda-led i { position: absolute; inset: 0; background: radial-gradient(40% 64% at 24% 58%, rgba(236, 72, 153, 0.78), transparent 70%), radial-gradient(40% 64% at 76% 58%, rgba(124, 58, 237, 0.82), transparent 70%); animation: oLed 6.5s ease-in-out infinite; }
+@keyframes oLed { 0%, 100% { opacity: 0.22; } 50% { opacity: 0.8; } }
 /* Lamba ışığında uçuşan toz */
 .oda-motes { position: absolute; inset: 0; opacity: var(--lamp); pointer-events: none; }
 .oda-motes i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffe6b8; opacity: 0; animation: oMote 9s linear infinite; animation-delay: calc(var(--i) * -1.15s); }
 @keyframes oMote { 0% { opacity: 0; transform: none; } 15% { opacity: 0.55; } 85% { opacity: 0.35; } 100% { opacity: 0; transform: translate(26px, -74px); } }
 /* Ekran açılınca duvara ve masaya vuran ışık */
-.oda-spill { position: absolute; left: 600px; top: 290px; width: 852px; height: 640px; mix-blend-mode: screen; pointer-events: none; opacity: 0; background: radial-gradient(46% 34% at 50% 41%, rgba(196, 130, 255, 0.24), transparent 72%), radial-gradient(40% 12% at 50% 84%, rgba(236, 72, 153, 0.26), transparent 72%); transition: opacity 1.4s 2.2s; }
+.oda-spill { position: absolute; left: 600px; top: 290px; width: 852px; height: 640px; mix-blend-mode: screen; pointer-events: none; opacity: 0; transition: opacity 1.4s 2.2s; }
+/* Ekran uyuyunca (--sleep) duvara vuran ışık ve ekranın halesi de söner */
+.oda-spill i, .oda-spill b { position: absolute; opacity: calc(1 - var(--sleep, 0) * 0.86); }
+.oda-spill i { inset: 0; background: radial-gradient(46% 34% at 50% 41%, rgba(196, 130, 255, 0.3), transparent 72%), radial-gradient(40% 12% at 50% 84%, rgba(236, 72, 153, 0.3), transparent 72%); }
+.oda-spill b { left: 156px; top: 116px; width: 540px; height: 292px; border-radius: 3px; box-shadow: 0 0 44px 4px rgba(168, 85, 247, 0.5), 0 0 130px 30px rgba(236, 72, 153, 0.26); }
 .oda.on .oda-spill { opacity: 1; }
 
 /* Monitör: görseldeki ekranın üstünde gerçek bir ekran */
@@ -189,7 +209,9 @@
 .scr-tip::after { content: ''; position: absolute; left: 50%; top: 100%; margin-left: -3px; border: 3px solid transparent; border-top-color: var(--ink); }
 .oda.at-desk:not(.app-open) .scr-tip { opacity: 1; transform: translate(-50%, 0); }
 /* Açılış ekranı: önce kapalı, sonra logo, sonra masaüstü */
-.scr-boot { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: #000; transition: opacity 0.8s 1.5s; }
+/* Uyku: ziyaretçi masadan kalkınca ekran kararır (kurgu.js --sleep'i kameraya göre ayarlar) */
+.scr-sleep { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: var(--sleep, 0); background: linear-gradient(118deg, rgba(255, 255, 255, 0.07), transparent 34%), radial-gradient(80% 100% at 50% 40%, #100c18, #040306 78%); }
+.scr-boot { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: #000; transition: opacity 0.8s 1.5s; }
 .scr-boot img { width: 34px; height: 34px; border-radius: 9px; opacity: 0; transition: opacity 0.5s 0.3s; }
 .oda.on .scr-boot { opacity: 0; pointer-events: none; }
 .oda.on .scr-boot img { opacity: 1; }
@@ -211,14 +233,17 @@
 .kurgu .oda.app-open:not(.touched) .mk-row[data-r='1'] { animation: oPing 1.5s ease-out infinite; }
 @keyframes oPing { 0% { box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.9); } 100% { box-shadow: 0 0 0 9px rgba(236, 72, 153, 0); } }
 /* Ekranın üstündeki "tıkla" işareti: uzak çekimde görünür, tıklayınca kamera masaya yürür */
-.oda-spot { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 16px; color: #fff; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.6s; background: radial-gradient(closest-side, rgba(8, 6, 14, 0.42), transparent 78%); }
+.oda-spot { position: absolute; inset: 0; z-index: 7; display: grid; place-content: center; justify-items: center; gap: 16px; color: #fff; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.6s; background: radial-gradient(closest-side, rgba(8, 6, 14, 0.42), transparent 78%); }
 .oda.ready:not(.at-desk) .oda-spot { opacity: var(--copy, 1); pointer-events: auto; }
 .oda-spot b, .oda-spot i { grid-area: 1 / 1; width: 58px; height: 58px; border-radius: 50%; }
 .oda-spot b { display: grid; place-items: center; font-size: 25px; background: var(--grad-solid); box-shadow: 0 12px 34px rgba(168, 85, 247, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35); transition: transform 0.3s var(--ease); z-index: 1; }
 .oda-spot i { border: 2px solid #f0abfc; animation: oRing 2.2s ease-out infinite; }
 .oda-spot i + i { animation-delay: 1.1s; }
 @keyframes oRing { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.7); opacity: 0; } }
-.oda-spot span { grid-row: 2; padding: 8px 14px; border-radius: 6px; background: rgba(10, 8, 16, 0.78); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); font: 700 15px/1 'Inter', sans-serif; letter-spacing: 0.01em; white-space: nowrap; }
+.oda-spot > span { grid-row: 2; padding: 8px 14px; border-radius: 6px; background: rgba(10, 8, 16, 0.78); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); font: 700 15px/1 'Inter', sans-serif; letter-spacing: 0.01em; white-space: nowrap; }
+/* Masadan bir kez kalkıldıysa işaret "masaya dönün" der */
+.oda-spot .s2, .oda.seen .oda-spot .s1 { display: none; }
+.oda.seen .oda-spot .s2 { display: block; }
 .oda-spot:hover b { transform: scale(1.1); }
 
 /* Görüntü üstü katmanlar (kamerayla birlikte hareket etmez) */
@@ -260,7 +285,7 @@
   .oda-hint { bottom: 18px; font-size: 10px; }
   .oda-spot b, .oda-spot i { width: 84px; height: 84px; }
   .oda-spot b { font-size: 36px; }
-  .oda-spot span { font-size: 23px; padding: 12px 18px; }
+  .oda-spot > span { font-size: 23px; padding: 12px 18px; }
   .oda-say { display: none; }
   .oda-view { display: inline-flex; }
   .oda-ctl { padding: 6px; gap: 6px; }
@@ -269,7 +294,7 @@
   .kurgu .hero.oda { height: auto; }
   .oda-pin { position: relative; }
   .oda.lamp-on .oda-pin { animation: none; --lamp: 1; }
-  .oda.lamp-on .oda-flick, .oda-led i, .oda-motes i, .oda-spot i, .oda-hint .ic { animation: none; }
+  .oda.lamp-on .oda-flick, .oda.lamp-on .oda-bloom i, .oda-bloom b, .oda-steam i, .oda-led i, .oda-motes i, .oda-spot i, .oda-hint .ic { animation: none; }
   .scr-boot, .scr-boot img, .oda-spill, .kurgu .oda .stage { transition: none; }
 }
 
