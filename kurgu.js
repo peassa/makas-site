@@ -326,6 +326,8 @@
       if (now && !seen) {
         seen = true;
         oda.classList.add('seen');
+        // İşaret artık "masaya dönün" der (hidden özniteliğiyle: eski bir stil dosyası ikisini birden gösteremez)
+        for (const el of $$('#odaSpot > span')) el.hidden = !el.classList.contains('s2');
       }
       clearTimeout(openT);
       // Ziyaretçi tıklamazsa program kendiliğinden açılır
