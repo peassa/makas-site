@@ -39,7 +39,7 @@
     h1.append(scan);
 
     // Her klibin altındaki ses dalgası: kelimelerde dolu, dolguda cılız, sessizlikte düz çizgi
-    const COLORS = { word: '#3ddc97', fill: '#ffcf33', gap: '#ff3b5c' };
+    const COLORS = { word: '#b79cff', fill: '#ffcf33', gap: '#f472b6' };
     function wave(clip, index) {
       const cv = $('.k-wave', clip);
       const w = cv.clientWidth;
@@ -198,45 +198,54 @@
     }
   }
 
-  // ---------- Oda: lamba, kapak, kamera ve ekrandaki program ----------
-  // Sahne 1600×900 sabit ölçülüdür. Kamera, sahneyi ölçekleyip kaydırır: uzak çekimde odayı kaplar,
-  // sayfa kaydırıldıkça laptop ekranına yaklaşır. Masadayken ziyaretçi programı açar ve seçeneklere tıklar.
+  // ---------- Oda: ışıklar, ekran, kamera ----------
+  // Sahne 2048×1152 sabit ölçülü bir oda görselidir; ekran, görseldeki monitörün üstüne oturan gerçek HTML'dir.
+  // Kamera sahneyi ölçekleyip kaydırır: uzak çekimde odayı gösterir, ziyaretçi ekrana tıklayınca ya da sayfayı
+  // kaydırınca monitöre yaklaşır. Masadayken ziyaretçi programı açar ve paneldeki seçeneklere tıklar.
   const oda = $('.oda');
   if (oda) {
     const cam = $('#odaCam');
     const copy = $('#odaCopy');
     const pin = $('#odaPin');
-    const W = 1600;
-    const H = 900;
-    const SCR = { x: 875, y: 352, w: 450, h: 280 }; // laptop ekranı
-    const PANEL = { x: 875, y: 369, w: 134, h: 263 }; // ekrandaki Makas paneli
-    const MAIN = { x: 1009, y: 369, w: 316, h: 263 }; // izleme penceresi + zaman çizelgesi
-    const DOCKED = { x: 1000, y: 470, w: 200, h: 160 }; // rıhtım (telefonda programı açmak için)
+    const W = 2048;
+    const H = 1152;
+    const SCR = { x: 756, y: 406, w: 540, h: 292 }; // monitörün ekranı
+    const WIN = { x: 805.5, y: 421, w: 441, h: 274.4 }; // ekrandaki kurgu programı penceresi
+    const PANEL = { x: 805.5, y: 437.7, w: 131.3, h: 257.7 }; // penceredeki Makas paneli
+    const MAIN = { x: 936.8, y: 437.7, w: 309.7, h: 257.7 }; // izleme penceresi + zaman çizelgesi
+    const DOCKED = { x: 926, y: 558, w: 200, h: 140 }; // rıhtım (telefonda programı açmak için)
     const FOCUS = { x: SCR.x + SCR.w / 2, y: SCR.y + SCR.h / 2 };
-    const phone = () => innerWidth <= 760;
-    const dockH = () => parseFloat(getComputedStyle(root).getPropertyValue('--dock')) || 44;
+    // Dar ya da dik ekran: sahne ortada durur, yazı üstte ve altta (kurgu.css'teki sorguyla aynı)
+    const narrow = matchMedia('(max-width: 760px), (orientation: portrait) and (max-width: 1100px)');
+    const phone = () => narrow.matches;
+    // Yazı sütununun sağ kenarı: monitör geniş çekimde bunun hemen sağında durur
+    let edge = 0;
+    const measure = () => {
+      edge = copy.offsetLeft + copy.offsetWidth + 34;
+      pin.style.setProperty('--edge', `${edge}px`);
+    };
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-    /** Uzak çekim: sahne ekranı kaplar; laptop sağda (telefonda ortada) durur. */
+    /** Uzak çekim: oda görünür; monitör sağda (telefonda ortada) durur, solda yazıya yer kalır. */
     const wide = () => {
       const vw = innerWidth;
       const vh = pin.clientHeight;
       if (phone()) {
-        // Telefon: sahne ekranı kaplamaz; laptop ve lamba (sahnede 800–1490) genişliğe sığar.
-        // Sahnenin üstü duvar, altı masa rengiyle sürer (.oda-pin zemini).
-        const sp = vw / 690;
-        return { s: sp, tx: vw / 2 - 1145 * sp, ty: vh * 0.6 - 642 * sp };
+        // Telefon: monitör ve hoparlörler genişliğe sığar; görselin üstü ve altı zemine erir
+        const sp = vw / 709;
+        return { s: sp, tx: vw / 2 - FOCUS.x * sp, ty: vh * 0.47 - FOCUS.y * sp };
       }
-      const s = Math.max(vw / W, vh / H);
-      const ax = phone() ? 0.5 : vw < 1200 ? 0.7 : 0.66;
-      return { s, tx: clamp(ax * vw - 1100 * s, vw - W * s, 0), ty: clamp((vh - H * s) / 2, vh - H * s, 0) };
+      // Oda yüksekliği kaplar ve sağ kenara kadar uzanır; sol kenarı yazının arkasında zemine erir.
+      // Ölçek küçük tutulur ki masa lambası kadrajda kalsın.
+      const s = Math.max((vh / H) * 1.01, (vw - edge) / (W - SCR.x));
+      return { s, tx: edge - SCR.x * s, ty: clamp(vh * 0.52 - 560 * s, vh - H * s, 0) };
     };
     /** Bir dikdörtgeni (sahne ölçüsünde) üst çubukla alt denetimlerin arasına sığdıran kamera. */
     const frame = (r) => {
       const vw = innerWidth;
       const vh = pin.clientHeight;
-      const top = 72 + 12;
-      const bottom = dockH() + 64;
+      const top = 72 + 14;
+      const bottom = 70;
       const s = Math.min((vw * 0.95) / r.w, (vh - top - bottom) / r.h);
       return { s, tx: vw / 2 - (r.x + r.w / 2) * s, ty: top + (vh - top - bottom) / 2 - (r.y + r.h / 2) * s };
     };
@@ -248,30 +257,38 @@
       return { s: sc, tx: px - FOCUS.x * sc, ty: py - FOCUS.y * sc };
     };
 
-    let view = 'screen'; // masadaki kadraj: screen | dock | panel | main
-    const target = () => (view === 'panel' ? frame(PANEL) : view === 'main' ? frame(MAIN) : view === 'dock' ? frame(DOCKED) : frame(SCR));
+    const RECT = { screen: SCR, win: WIN, panel: PANEL, main: MAIN, dock: DOCKED };
+    let view = 'screen'; // masadaki kadraj
+    const target = () => frame(RECT[view] ?? SCR);
     let desk = target(); // masadaki kadrajın o anki değeri (kadraj değişince yumuşakça kayar)
-    let p = 0;
+    let p = 0; // sayfanın kaydırma ilerlemesi (0: oda, 1: masa)
+    let ps = 0; // yumuşatılmış ilerleme: fare tekerleğinin basamakları kameraya yansımaz
     let atDesk = false;
     let tween = 0;
     let openT = 0;
     let restT = 0;
+    let loop = 0;
     const draw = () => {
       // Hareket sürerken ayrı katman (akıcı), durunca kaldır (net)
       cam.classList.add('mv');
       clearTimeout(restT);
-      restT = setTimeout(() => cam.classList.remove('mv'), 180);
-      const e = reduce ? 0 : ease(clamp((p - 0.04) / 0.86, 0, 1));
+      restT = setTimeout(() => cam.classList.remove('mv'), 200);
+      const e = reduce ? 0 : ease(clamp((ps - 0.03) / 0.87, 0, 1));
       const c = mix(wide(), desk, e);
       cam.style.transform = `translate3d(${c.tx.toFixed(2)}px, ${c.ty.toFixed(2)}px, 0) scale(${c.s.toFixed(4)})`;
-      const vis = clamp(1 - p / 0.16, 0, 1);
+      const vis = clamp(1 - ps / 0.14, 0, 1);
       pin.style.setProperty('--copy', vis.toFixed(3));
+      pin.style.setProperty('--vig', (e * 0.9).toFixed(3)); // yaklaştıkça oda kararır, göz ekranda kalır
       copy.classList.toggle('off', vis < 0.5);
     };
     const glide = (ms = 700) => {
       cancelAnimationFrame(tween);
       const from = desk;
       const to = target();
+      if (reduce) {
+        desk = to;
+        return draw();
+      }
       const t0 = performance.now();
       const tick = (now) => {
         const k = clamp((now - t0) / ms, 0, 1);
@@ -280,10 +297,6 @@
         draw();
         if (k < 1) tween = requestAnimationFrame(tick);
       };
-      if (reduce) {
-        desk = to;
-        return draw();
-      }
       tween = requestAnimationFrame(tick);
     };
     const setView = (v, ms) => {
@@ -293,58 +306,91 @@
       glide(ms);
     };
     const isOpen = () => oda.classList.contains('app-open');
-    const baseView = () => (phone() ? (isOpen() ? 'panel' : 'dock') : 'screen');
+    const baseView = () => (phone() ? (isOpen() ? 'panel' : 'dock') : isOpen() ? 'win' : 'screen');
 
     const openApp = () => {
       clearTimeout(openT);
       if (isOpen()) return;
       oda.classList.add('app-open');
-      if (phone()) setTimeout(() => setView('panel', 800), 450);
+      setTimeout(() => setView(baseView(), 900), 380);
     };
-    let queued = false;
-    const update = () => {
-      queued = false;
-      const r = oda.getBoundingClientRect();
-      p = reduce ? 0 : clamp(-r.top / Math.max(1, r.height - pin.clientHeight), 0, 1);
-      const now = p > 0.93;
-      if (now !== atDesk) {
-        atDesk = now;
-        oda.classList.toggle('at-desk', now);
-        clearTimeout(openT);
-        // Ziyaretçi tıklamazsa program kendiliğinden açılır
-        if (now && !isOpen()) openT = setTimeout(openApp, 2600);
-      }
+    const span = () => Math.max(1, oda.offsetHeight - pin.clientHeight);
+    const state = () => {
+      const now = ps > 0.93;
+      if (now === atDesk) return;
+      atDesk = now;
+      oda.classList.toggle('at-desk', now);
+      clearTimeout(openT);
+      // Ziyaretçi tıklamazsa program kendiliğinden açılır
+      if (now && !isOpen()) openT = setTimeout(openApp, 2600);
+    };
+    const step = () => {
+      loop = 0;
+      const d = p - ps;
+      ps = Math.abs(d) < 0.0006 ? p : ps + d * 0.16;
+      state();
       draw();
+      if (ps !== p) loop = requestAnimationFrame(step);
     };
-    const ask = () => !queued && ((queued = true), requestAnimationFrame(update));
+    const update = () => {
+      p = reduce ? 0 : clamp(-oda.getBoundingClientRect().top / span(), 0, 1);
+      if (!loop) loop = requestAnimationFrame(step);
+    };
+    // overflow: clip'i tanımayan eski tarayıcılarda sahne kutusu içten kaydırılabilir: hep başa döndür
+    pin.addEventListener('scroll', () => {
+      if (pin.scrollLeft || pin.scrollTop) pin.scrollTo(0, 0);
+    });
+    measure();
     view = baseView();
     desk = target();
-    update();
-    addEventListener('scroll', ask, { passive: true });
+    p = ps = reduce ? 0 : clamp(-oda.getBoundingClientRect().top / span(), 0, 1);
+    state();
+    draw();
+    addEventListener('scroll', update, { passive: true });
     addEventListener('resize', () => {
-      const v = phone() ? (view === 'main' || view === 'panel' ? view : baseView()) : 'screen';
-      view = v;
+      measure();
+      view = phone() && (view === 'main' || view === 'panel') ? view : baseView();
       desk = target();
-      ask();
+      update();
     });
 
-    // Sahne: lamba yanar, kapak açılır
+    // Sahne: ışıklar yanar, ekran uyanır, "tıkla" işareti belirir
     const clock = $('#scrClock');
     if (clock) clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
-    if (reduce) oda.classList.add('lamp-on', 'lid-open', 'lid-flat', 'app-open');
+    if (reduce) oda.classList.add('lamp-on', 'on', 'app-open');
     else {
-      setTimeout(() => oda.classList.add('lamp-on'), 500);
-      setTimeout(() => oda.classList.add('lid-open'), 1500);
-      setTimeout(() => oda.classList.add('lid-flat'), 1500 + 1900);
+      setTimeout(() => oda.classList.add('lamp-on'), 450);
+      setTimeout(() => oda.classList.add('on'), 1700);
+      setTimeout(() => oda.classList.add('ready'), 4200);
     }
 
-    // "Masaya otur": kamerayı sonuna kadar yürüt
+    // Masaya yürü: tarayıcının kendi kaydırması yerine süresi ve eğrisi belli bir hareket (sinematik yaklaşma).
+    // Ziyaretçi tekerleği çevirir ya da ekrana dokunursa hareket ona bırakılır.
+    let walk = 0;
+    const stopWalk = () => cancelAnimationFrame(walk);
+    const go = () => {
+      if (reduce) return $('#play')?.scrollIntoView();
+      stopWalk();
+      const from = scrollY;
+      const to = oda.getBoundingClientRect().top + scrollY + span();
+      const dist = to - from;
+      if (Math.abs(dist) < 4) return;
+      const ms = clamp(900 + Math.abs(dist) * 0.9, 1400, 2400);
+      const t0 = performance.now();
+      const tick = (now) => {
+        const k = clamp((now - t0) / ms, 0, 1);
+        scrollTo({ top: from + dist * ease(k), behavior: 'instant' });
+        if (k < 1) walk = requestAnimationFrame(tick);
+      };
+      walk = requestAnimationFrame(tick);
+    };
+    addEventListener('wheel', stopWalk, { passive: true });
+    addEventListener('touchstart', stopWalk, { passive: true });
     $('#odaGo')?.addEventListener('click', (e) => {
       e.preventDefault();
-      if (reduce) return $('#play')?.scrollIntoView();
-      const top = oda.getBoundingClientRect().top + scrollY + oda.offsetHeight - pin.clientHeight;
-      scrollTo({ top, behavior: 'smooth' });
+      go();
     });
+    $('#odaSpot')?.addEventListener('click', go);
     for (const b of $$('.scr-app', oda)) b.addEventListener('click', openApp);
     for (const b of $$('#odaView button')) b.addEventListener('click', () => setView(b.dataset.v));
 
